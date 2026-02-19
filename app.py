@@ -259,4 +259,5 @@ if st.sidebar.button("Download Current View"):
     st.sidebar.download_button("Download CSV", csv, "competitors.csv", "text/csv")
 
 if __name__ == "__main__":
-    st.run()
+    # Streamlit runs automatically in newer versions
+    pass
