@@ -106,7 +106,7 @@ if analysis_type == "📈 Overview":
             st.metric("Avg Beds", f"{df['Beds'].mean():.1f}")
     
     st.subheader("Sample Data")
-    st.dataframe(df.head(10), use_container_width=True)
+    st.dataframe(df.head(10), width='stretch')
 
 # Pricing Analysis
 elif analysis_type == "💰 Pricing":
@@ -139,7 +139,7 @@ elif analysis_type == "💰 Pricing":
         
         filtered = df[(df['Price Night'] >= min_price) & (df['Price Night'] <= max_price)]
         st.write(f"Showing {len(filtered)} properties in selected range")
-        st.dataframe(filtered, use_container_width=True)
+        st.dataframe(filtered, width='stretch')
 
 # Location Analysis
 elif analysis_type == "📍 Location":
@@ -155,7 +155,7 @@ elif analysis_type == "📍 Location":
         
         with col2:
             st.subheader("Location Distribution")
-            st.pie_chart(loc_counts)
+            st.bar_chart(loc_counts)
         
         # Filter by location
         locations = df['Location'].unique()
@@ -163,7 +163,7 @@ elif analysis_type == "📍 Location":
         
         filtered = df[df['Location'].isin(selected_locs)]
         st.write(f"Showing {len(filtered)} properties")
-        st.dataframe(filtered, use_container_width=True)
+        st.dataframe(filtered, width='stretch')
 
 # Amenities Analysis
 elif analysis_type == "🏷️ Amenities":
@@ -194,7 +194,7 @@ elif analysis_type == "🏷️ Amenities":
             for amenity in selected_amenities:
                 filtered = filtered[filtered[amenity] == 'Yes']
             st.write(f"Found {len(filtered)} properties with all selected amenities")
-            st.dataframe(filtered, use_container_width=True)
+            st.dataframe(filtered, width='stretch')
     else:
         st.info("No amenity columns found in data")
 
@@ -217,7 +217,7 @@ elif analysis_type == "⭐ Ratings":
         min_rating = st.slider("Minimum Rating", 0.0, 5.0, 4.0, 0.1)
         filtered = df[df['Rating'] >= min_rating]
         st.write(f"Showing {len(filtered)} properties with {min_rating}+ rating")
-        st.dataframe(filtered.sort_values('Rating', ascending=False), use_container_width=True)
+        st.dataframe(filtered.sort_values('Rating', ascending=False), width='stretch')
     else:
         st.info("No rating data found")
 
@@ -248,7 +248,7 @@ elif analysis_type == "🐕 Pet-Friendly":
         # Show pet-friendly only
         st.subheader("🐕 Pet-Friendly Properties")
         pet_properties = df[df['Pet Friendly'] == 'Yes']
-        st.dataframe(pet_properties, use_container_width=True)
+        st.dataframe(pet_properties, width='stretch')
     else:
         st.info("No pet-friendly data found")
 
